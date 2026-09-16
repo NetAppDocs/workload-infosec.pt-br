@@ -1,0 +1,65 @@
+---
+sidebar: sidebar 
+permalink: amazon-bedrock-opt-in.html 
+keywords: Amazon Bedrock, AI diagnostics, opt-in, inference profile, IAM permissions, Lambda link, SSH 
+summary: NetApp Workload Factory AI diagnostics usa o Amazon Bedrock para analisar eventos, e esse recurso está ativado por padrão. 
+---
+= Opt-in do Amazon Bedrock para diagnósticos de IA do NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Workload Factory AI diagnostics utiliza o Amazon Bedrock para analisar eventos e o recurso está habilitado por padrão. Antes que o Workload Factory possa invocar o modelo Bedrock selecionado e coletar dados de diagnóstico, você deve configurar as permissões do IAM, um perfil de inferência e um link Lambda conectado com capacidade SSH. Se algum desses componentes estiver ausente ou a configuração do Bedrock for removida, os diagnósticos de IA ficarão indisponíveis.
+
+O diagnóstico por IA está ativado por padrão.
+
+
+
+[[before-you-begin]]
+== Antes de começar
+
+* Certifique-se de que sua conta inclua um perfil de inferência do AWS Bedrock.
+* Tenha um link Lambda conectado com capacidade SSH para coleta de dados diagnósticos.
+
+
+
+
+[[steps]]
+== Passos
+
+. Conceda permissões do Bedrock à sua função do IAM:
++
+** `bedrock:InvokeModel`
+** `bedrock:InvokeModelWithResponseStream`
+** `bedrock:ListInferenceProfiles`
+** `bedrock:GetInferenceProfile`
+
+
+. Configure o ARN do perfil de inferência nas configurações do o Workload Factory.
+
+
+Caso falte algum pré-requisito, o sistema informa o componente específico que está ausente e os recursos de IA permanecem inativos.
+
+
+
+[[disable-ai-diagnostics]]
+== Desativar diagnósticos de IA
+
+Para desativar o diagnóstico por IA:
+
+* Remova as permissões do Bedrock da sua função IAM, ou
+* Exclua a configuração do Bedrock nas configurações do Workload Factory.
+
+
+Os diagnósticos por IA tornam-se imediatamente indisponíveis e nenhum processamento de dados residual ocorre.
+
+
+
+[[region-and-cross-region-inference-profiles]]
+== Perfis de inferência regional e entre regiões
+
+A inferência do Bedrock é executada na região da AWS especificada pelo seu perfil de inferência. Se você usar um perfil de inferência entre regiões, a AWS pode rotear a solicitação para qualquer região na configuração do perfil, conforme o comportamento padrão do AWS Bedrock. Os dados não saem da infraestrutura da AWS.

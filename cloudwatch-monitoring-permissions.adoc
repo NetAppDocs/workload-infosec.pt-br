@@ -1,0 +1,43 @@
+---
+sidebar: sidebar 
+permalink: cloudwatch-monitoring-permissions.html 
+keywords: CloudWatch monitoring permissions, monitoring stack, file system metrics, CloudWatch alarms, CloudWatch dashboards, Amazon SNS, event logs, ONTAP credentials, secretsmanager 
+summary: CloudWatch monitoring permissions são opcionais no NetApp Workload Factory e se aplicam somente quando você implanta o conjunto de monitoramento separado. 
+---
+= Permissões de monitoramento da Amazon CloudWatch para o NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+As permissões de monitoramento do Amazon CloudWatch são opcionais no NetApp Workload Factory e se aplicam somente quando você implanta o conjunto de monitoramento separado. O conjunto de monitoramento oferece visibilidade operacional ao coletar métricas do sistema de arquivos, publicar logs de eventos, gerenciar painéis e alarmes do CloudWatch e enviar notificações de alerta por meio do Amazon SNS. O conjunto também requer acesso para recuperar as credenciais do ONTAP quando necessário para o monitoramento.
+
+
+
+[[required-cloudwatch-monitoring-permissions]]
+== Permissões de monitoramento necessárias do CloudWatch
+
+As seguintes permissões são necessárias para o conjunto de monitoramento opcional:
+
+[cols="2,3"]
+|===
+| Permissão | Propósito 
+
+
+| fsx:Describe* / fsx:ListTagsForResource | Coletar métricas do sistema de arquivos 
+
+
+| cloudwatch:PutMetricData / cloudwatch:PutDashboard / cloudwatch:PutMetricAlarm / cloudwatch:DescribeAlarms / cloudwatch:Delete* | Gerencie painéis e alarmes 
+
+
+| logs: CreateLogGroup / logs: CreateLogStream / logs: PutLogEvents | Publicar registros de eventos 
+
+
+| sns:Publish | Enviar notificações de alerta 
+
+
+| secretsmanager:GetSecretValue | Recuperar credenciais do ONTAP para monitoramento 
+|===

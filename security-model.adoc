@@ -1,0 +1,48 @@
+---
+sidebar: sidebar 
+permalink: security-model.html 
+keywords: security model, shared responsibility, IAM assume-role, STS credentials, ONTAP-native operations, VPC execution components, observability, data handling 
+summary: O NetApp Workload Factory é um plano de controle SaaS que ajuda você a gerenciar e otimizar cargas de trabalho que rodam no Amazon FSx for NetApp ONTAP em seu ambiente AWS. 
+---
+= Saiba mais sobre o modelo de segurança do NetApp Workload Factory
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+O NetApp Workload Factory é um plano de controle SaaS que ajuda você a gerenciar e otimizar cargas de trabalho executadas no Amazon FSx for NetApp ONTAP em seu ambiente AWS. Os resultados de segurança dependem de responsabilidades compartilhadas entre a NetApp, a AWS e sua organização.
+
+
+
+[[high-level-security-model]]
+== Modelo de segurança de alto nível
+
+* O Workload Factory usa um modelo de assunção de função do IAM para obter credenciais temporárias do AWS STS para chamar APIs da AWS em sua conta.
+* Alguns fluxos de trabalho exigem operações nativas do ONTAP que não são expostas pelas APIs da AWS; você pode executar essas operações dentro da sua VPC usando componentes de execução implantados pelo cliente (por exemplo, o Lambda link).
+* Os sinais de observabilidade (métricas, telemetria e registros operacionais) dão suporte ao monitoramento operacional e às investigações.
+
+
+
+
+[[key-review-questions]]
+== Principais questões de revisão
+
+* Que tipo de acesso o NetApp Workload Factory requer à sua conta AWS (confiança de função + permissões)?
+* Quais caminhos de execução se aplicam aos seus fluxos de trabalho pretendidos (somente API da AWS ou operações nativas do ONTAP por meio de um componente VPC)?
+* Quais categorias de dados são tratadas (configuração/metadados, logs/eventos operacionais, telemetria) e onde são armazenadas?
+* Quais sinais de monitoramento existem e quais são as suas características de retenção?
+
+
+
+
+[[whats-next]]
+== O que vem a seguir
+
+* link:shared-responsibility-boundaries.html["Limites de responsabilidade compartilhada para o NetApp Workload Factory"]
+* link:connectivity-trust-paths.html["Conectividade e caminhos de confiança para o NetApp Workload Factory"]
+* link:least-privilege-permissions.html["Níveis de permissão de privilégio mínimo para o NetApp Workload Factory"]
+

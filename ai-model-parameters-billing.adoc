@@ -1,0 +1,53 @@
+---
+sidebar: sidebar 
+permalink: ai-model-parameters-billing.html 
+keywords: AI model parameters, Amazon Bedrock billing, AI usage limits, model configuration, inference profile, Claude model, deterministic parameters, cost visibility, AI governance 
+summary: O NetApp Workload Factory define a configuração do modelo e os limites de uso e faturamento relevantes para a governança de IA. 
+---
+= Parâmetros do modelo de IA e faturamento para o NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Workload Factory define a configuração do modelo e os limites de uso e faturamento relevantes para a governança de IA. O modelo configurado usa parâmetros determinísticos e retorna JSON estruturado para oferecer resultados de análise consistentes. A AWS cobra a inferência do Amazon Bedrock na sua conta, enquanto o Workload Factory monitora o uso de IA e fornece visibilidade do custo mensal por conta. Estas seções descrevem os parâmetros do modelo e os limites que se aplicam ao consumo de IA.
+
+
+
+[[model-and-parameters]]
+== Modelo e parâmetros
+
+[cols="2,3"]
+|===
+| Parâmetro | Valor 
+
+
+| Modelo | Anthropic Claude (usando um perfil de inferência entre regiões) 
+
+
+| Temperatura | 0 (determinístico, sem aleatoriedade) 
+
+
+| Tokens máximos de saída | 2.048 
+
+
+| Etapas máximas de raciocínio | 15 por análise 
+
+
+| Formato de saída | JSON estruturado (resumo, gravidade, causa raiz, ações corretivas) 
+|===
+
+
+[[billing-and-usage-limits]]
+== Limites de faturamento e uso
+
+* A AWS cobra a inferência do Bedrock na sua conta (seu perfil de inferência, suas credenciais).
+* O Workload Factory monitora internamente o uso de IA.
+* O Workload Factory oferece visibilidade mensal dos custos por conta.
++
+link:https://docs.netapp.com/us-en/workload-fsx-ontap/track-costs.html["Acompanhe os custos de armazenamento no NetApp Workload Factory"^]
+
+

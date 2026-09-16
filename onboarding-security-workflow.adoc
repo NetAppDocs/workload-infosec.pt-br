@@ -1,0 +1,99 @@
+---
+sidebar: sidebar 
+permalink: onboarding-security-workflow.html 
+keywords: onboarding, security workflow, IAM role, external ID, permission scoping, connectivity setup, AI diagnostics, Lambda link, trust configuration 
+summary: A integração ao NetApp Workload Factory estabelece acesso seguro ao seu ambiente AWS antes de você começar a usar o produto. 
+---
+= NetApp Workload Factory fluxo de trabalho de segurança de integração
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+A integração com o NetApp Workload Factory estabelece acesso seguro ao seu ambiente AWS antes de você começar a usar o produto. O processo combina configuração de confiança na AWS, definição de escopo de permissões, configuração de conectividade, verificação de observabilidade e capacitação opcional de diagnósticos de IA.
+
+
+
+[[step-1-decide-your-onboarding-posture]]
+== Passo 1: defina sua postura de integração
+
+* Identifique as contas da AWS e os limites do ambiente (por exemplo, separação entre prod e non-prod).
+* Identifique os fluxos de trabalho necessários (descoberta somente leitura vs provisionamento vs operações nativas do ONTAP).
+* Decida se deve implantar componentes de execução de VPC (por exemplo, link Lambda) com base nas necessidades do fluxo de trabalho.
+* Decida se deseja ativar o diagnóstico por IA (ativado por padrão).
+
+
+.Informações relacionadas
+* link:credential-types.html["Tipos de credencial"]
+* link:lambda-link-overview.html["Visão geral do link Lambda"]
+* link:ai-controls-overview.html["Visão geral dos controles de IA"]
+
+
+
+
+[[step-2-establish-aws-trust-and-access]]
+== Etapa 2: estabeleça a confiança e o acesso à AWS
+
+. Implante uma função do IAM em sua conta da AWS.
+. Assunção da função Gate usando um ID externo na política de confiança.
+. Registre o ARN da função e o ID externo no NetApp Workload Factory.
+
+
+.Informações relacionadas
+link:aws-account-integration.html["Integração de conta AWS"]
+
+
+
+[[step-3-apply-least-privilege-permissions]]
+== Etapa 3: aplicar permissões de privilégio mínimo
+
+. Selecione o nível mínimo de permissão que suporta seus fluxos de trabalho pretendidos.
+. Verifique se as políticas de sessão por solicitação restringem as ações à operação que está sendo executada.
+
+
+.Informações relacionadas
+link:least-privilege-permissions.html["Níveis de permissão de privilégio mínimo para o NetApp Workload Factory"].
+
+
+
+[[step-4-configure-connectivity-and-vpc-boundaries-as-needed]]
+== Etapa 4: configure a conectividade e os limites da VPC (conforme necessário)
+
+. Valide os caminhos de rede necessários para os endpoints da AWS.
+. Se você precisar de operações nativas do ONTAP, implante e valide a opção de execução apropriada em sua VPC.
+
+
+.Informações relacionadas
+* link:connectivity-trust-paths.html["Conectividade e caminhos de confiança para o NetApp Workload Factory"]
+* link:ontap-execution-options.html["Opções de execução do ONTAP para o NetApp Workload Factory"]
+
+
+
+
+[[step-5-verify-observability]]
+== Etapa 5: verificar a observabilidade
+
+. Confirme se as métricas e a telemetria estão sendo coletadas e retidas conforme o esperado.
+. Confirme se você pode acessar os registros operacionais necessários para a resolução de problemas e investigações.
+
+
+.Informações relacionadas
+* link:observability-overview.html["Visão geral da observabilidade para o NetApp Workload Factory"]
+* link:metrics-telemetry.html["Métricas e telemetria para o NetApp Workload Factory"]
+
+
+
+
+[[step-6-enable-ai-diagnostics-optional]]
+== Etapa 6: ativar diagnósticos de IA (opcional)
+
+O diagnóstico por IA está ativado por padrão. Se você os ativar, verifique se atende aos pré-requisitos e restrinja as permissões ao mínimo necessário.
+
+.Informações relacionadas
+* link:amazon-bedrock-opt-in.html["Opção de ativação do Bedrock para NetApp Workload Factory diagnósticos de IA"]
+* link:ai-tool-boundaries.html["Limitações das ferramentas de IA para o NetApp Workload Factory"]
+

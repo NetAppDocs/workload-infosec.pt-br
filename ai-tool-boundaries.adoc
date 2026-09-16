@@ -1,0 +1,40 @@
+---
+sidebar: sidebar 
+permalink: ai-tool-boundaries.html 
+keywords: AI tool boundaries, read-only diagnostics, AWS CLI, ONTAP CLI, Amazon Bedrock, data retention, model training boundaries, mutating commands, tool safety controls 
+summary: NetApp Workload Factory impõe limites rigorosos sobre como os recursos de IA interagem com seus ambientes AWS e ONTAP, para que você possa confiar nos diagnósticos assistidos por IA sem correr o risco de alterações indesejadas. 
+---
+= Limitações das ferramentas de IA para o NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Workload Factory impõe limites rigorosos sobre como os recursos de IA interagem com seus ambientes AWS e ONTAP, para que você possa confiar nos diagnósticos assistidos por IA sem correr o risco de alterações indesejadas. O Amazon Bedrock usa ferramentas de diagnóstico somente leitura da AWS CLI e da ONTAP CLI que bloqueiam comandos de modificação e limitam a saída por tamanho e execução, e todos os dados utilizados são apenas transitórios e não são retidos pelo NetApp Workload Factory ou pela AWS.
+
+
+
+[[tool-safety-controls]]
+== Controles de segurança da ferramenta
+
+[cols="2,3,4"]
+|===
+| Ferramenta | Capacidade | Controles de segurança 
+
+
+| AWS CLI (somente leitura) | Execute comandos somente leitura da AWS CLI (describe, list, get) | Bloqueia todos os verbos de mutação (criar, excluir, modificar, atualizar, inserir, remover). Máximo 10 comandos por etapa. Saída truncada em 20 KB. 
+
+
+| CLI do ONTAP (somente leitura) | Execute comandos ONTAP CLI somente leitura usando SSH | Bloqueia todos os verbos de mutação (excluir, destruir, criar, modificar, mover). Saída truncada. 
+|===
+O agente não pode modificar, criar ou excluir recursos. Ele só pode observar e diagnosticar.
+
+
+
+[[data-retention-and-model-training-boundaries]]
+== Limites de retenção de dados e treinamento de modelos
+
+De acordo com a política da AWS, o Amazon Bedrock não armazena nem utiliza suas entradas e saídas para treinar ou aprimorar modelos de base. Para inferência sob demanda (usada pelo o Workload Factory), a AWS processa seus dados de forma transitória e não os retém após retornar a resposta.

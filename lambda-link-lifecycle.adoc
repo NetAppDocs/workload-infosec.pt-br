@@ -1,0 +1,26 @@
+---
+sidebar: sidebar 
+permalink: lambda-link-lifecycle.html 
+keywords: Lambda link lifecycle, deployment, health monitoring, image updates, lambda UpdateFunctionCode, CloudFormation, Terraform, removal 
+summary: NetApp Workload Factory utiliza os controles de ciclo de vida de links Lambda para gerenciar a implantação, o monitoramento de integridade e as atualizações controladas de imagens com exposição operacional mínima. 
+---
+= Ciclo de vida do link Lambda para o NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+NetApp Workload Factory utiliza os controles de ciclo de vida do Lambda link para gerenciar a implantação, o monitoramento de integridade e as atualizações controladas de imagem com exposição operacional mínima. Você pode atualizar a imagem do contêiner do Lambda link para implantar melhorias ou patches de segurança sem reimplantar a pilha Amazon CloudFormation, usando a permissão  `lambda:UpdateFunctionCode`. Os controles de ciclo de vida também definem como você monitora a integridade do link e remove o Lambda link e seus recursos associados quando eles não forem mais necessários.
+
+
+
+[[lifecycle-control-points]]
+== Pontos de controle do ciclo de vida
+
+* Implantação: automatizada via Amazon CloudFormation ou implantação de pilha Terraform
+* Monitoramento: verificações de integridade detectam problemas de conectividade; contadores de falhas monitoram a confiabilidade
+* Remoção: excluir a pilha CloudFormation remove a função Lambda e os recursos associados da sua conta da AWS
+

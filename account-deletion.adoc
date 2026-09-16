@@ -1,0 +1,19 @@
+---
+sidebar: sidebar 
+permalink: account-deletion.html 
+keywords: account deletion, data removal, offboarding, file system deletion, credential deletion, link deletion, notification channel deletion, IAM role deletion, Lambda link deletion, CloudWatch monitoring stack deletion 
+summary: A exclusão de conta não é uma operação de autoatendimento. Trata-se de um fluxo de trabalho de desativação que envolve tanto o serviço Workload Factory quanto os recursos da sua conta AWS. 
+---
+= NetApp Workload Factory exclusão de conta
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+A exclusão de conta não é uma operação de autoatendimento; trata-se de um fluxo de trabalho de desativação que envolve tanto o serviço o Workload Factory quanto os recursos da sua conta AWS. A limpeza inclui a remoção segura de todos os dados associados à conta do o Workload Factory, sistemas de arquivos FSx for ONTAP, credenciais, links, canais de notificação e recursos relacionados do IAM, AWS Lambda e Amazon CloudWatch. A operação é irreversível.
+
+Quando você precisar remover a sua conta do NetApp Workload Factory, você develink:get-help.adoc["Entre em contato com o suporte da NetApp."]

@@ -1,0 +1,166 @@
+---
+sidebar: sidebar 
+permalink: metrics-telemetry.html 
+keywords: metrics, telemetry, CloudWatch metrics, volume-level metrics, file system-level metrics, computed metrics, throughput, retention, DynamoDB 
+summary: O NetApp Workload Factory coleta e armazena métricas em nível de volume e de sistema de arquivos na AWS CloudWatch para fornecer a você visibilidade operacional sobre o desempenho e a capacidade de storage. 
+---
+= Métricas e telemetria para o NetApp Workload Factory
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+O NetApp Workload Factory coleta e armazena métricas em nível de volume e de sistema de arquivos na AWS CloudWatch para fornecer a você visibilidade operacional do desempenho e da capacidade de storage. Métricas computadas, como throughput, são derivadas desses valores coletados. Saiba mais sobre as definições de métricas, a cadência de coleta, o comportamento de atualização e os detalhes de retenção.
+
+
+
+[[metrics-included]]
+== Métricas incluídas
+
+O NetApp Workload Factory utiliza estas métricas para registros e eventos operacionais:
+
+* Métricas de CloudWatch no nível de volume (coletadas por volume)
+* Métricas de CloudWatch no nível de sistema de arquivos (coletadas por sistema de arquivos)
+* Métricas calculadas
+* Cronograma de coleta e retenção
+
+
+
+
+[[about-operational-metrics]]
+== Sobre métricas operacionais
+
+As métricas calculadas utilizam esta fórmula:
+
+* Taxa de transferência (bytes/segundo) = (NetworkSentBytes + NetworkReceivedBytes) / período
+
+
+Comportamento de atualização:
+
+* As métricas de volumes e clusters são atualizadas a cada 12 horas.
+* As métricas de latência são atualizadas a cada 20 minutos.
+* Os itens do DynamoDB expiram automaticamente após 14 dias.
+
+
+
+
+[[about-telemetry-data-collection]]
+== Sobre a coleta de dados de telemetria
+
+* OpenTelemetry rastreamentos exportados via OTLP HTTP para SigNoz (observabilidade interna)
+* Medição de uso de IA (contagem de tokens, custos do modelo) armazenada no AWS Timestream
+* NetApp Console registros de auditoria (nome da ação, status, metadados de solicitação/resposta, carimbos de data/hora)
+
+
+
+
+[[volume-level-cloudwatch-metrics-collected-per-volume]]
+== Métricas de CloudWatch no nível de volume (coletadas por volume)
+
+[cols="2,2,1,3"]
+|===
+| Métrica | Nome da AWS CloudWatch | Unidade | O que mede 
+
+
+| Capacidade de storage do volume | StorageCapacity | Bytes | Capacidade total provisionada 
+
+
+| Armazenamento utilizado | StorageUsed | Bytes | Dados reais armazenados 
+
+
+| Bytes de dados lidos | DataReadBytes | Bytes | Taxa de transferência de leitura 
+
+
+| Bytes de gravação de dados | DataWriteBytes | Bytes | Taxa de transferência de gravação 
+
+
+| Operações de leitura de dados | DataReadOperations | Contagem | Leitura IOPS 
+
+
+| Operações de gravação de dados | DataWriteOperations | Contagem | IOPS de gravação 
+
+
+| Operações de metadados | MetadataOperations | Contagem | IOPS de metadados 
+
+
+| Tempo de operação de leitura de dados | DataReadOperationTime | Segundos | Latência de leitura 
+
+
+| Tempo de operação de gravação de dados | DataWriteOperationTime | Segundos | Latência de gravação 
+
+
+| Tempo de operação de metadados | MetadataOperationTime | Segundos | Latência de metadados 
+|===
+
+
+[[file-system-level-cloudwatch-metrics]]
+== Métricas do CloudWatch no nível do sistema de arquivos
+
+[cols="2,2,1,3"]
+|===
+| Métrica | Nome da AWS CloudWatch | Unidade | O que mede 
+
+
+| Capacidade de storage SSD | StorageCapacity | Bytes | Capacidade total da camada de SSD 
+
+
+| Armazenamento SSD utilizado | StorageUsed (nível SSD) | Bytes | Consumo de SSD 
+
+
+| Pool de capacidade utilizada | StorageUsed (Pool de Capacidade) | Bytes | Consumo do pool de capacidade 
+
+
+| Utilização de CPU | Utilização da CPU | Por cento | CPU do servidor de arquivos 
+
+
+| Utilização da capacidade do SSD | StorageCapacityUtilization | Por cento | Percentual de utilização do tier SSD 
+
+
+| Utilização da taxa de transferência da rede | NetworkThroughputUtilization | Por cento | Percentual de utilização da rede 
+
+
+| Utilização de IOPS do disco | DiskIopsUtilization | Por cento | Percentual de IOPS de disco utilizado 
+
+
+| Utilização da taxa de transferência do disco | FileServerDiskThroughputUtilization | Por cento | Percentual de utilização da taxa de transferência do disco 
+
+
+| Utilização de IOPS de disco (servidor) | FileServerDiskIopsUtilization | Por cento | Percentual de IOPS de disco do servidor utilizado 
+
+
+| Economia de eficiência de armazenamento | StorageEfficiencySavings | Bytes | Espaço economizado pela eficiência 
+
+
+| Rede recebida | NetworkReceivedBytes | Bytes | Rede de entrada 
+
+
+| Rede enviada | NetworkSentBytes | Bytes | Rede de saída 
+|===
+
+
+[[collection-schedule-and-retention]]
+== Cronograma de coleta e retenção
+
+[cols="1,1,1,1,1"]
+|===
+| Intervalo de tempo | Período de coleta | Pontos de dados | Storage | Retenção 
+
+
+| 1 dia | 24 minutos | ~60 | DynamoDB | 14 dias (TTL) 
+
+
+| 1 semana | ~2,8 horas | ~60 | DynamoDB | 14 dias (TTL) 
+
+
+| 1 mês | 12 horas | ~60 | DynamoDB | 14 dias (TTL) 
+
+
+| 3 meses | ~1,5 dias | ~60 | DynamoDB | 14 dias (TTL) 
+
+
+| 1 ano | ~6 dias | ~60 | DynamoDB | 14 dias (TTL) 
+|===

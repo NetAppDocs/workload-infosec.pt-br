@@ -1,0 +1,91 @@
+---
+sidebar: sidebar 
+permalink: learn-about-workload-factory-infosec.html 
+keywords: infosec, security, data handling, data retention, data collection, permissions, credentials, iam, assume role, least privilege, compliance, soc 2, govcloud, amazon bedrock, lambda, link, fsx for ontap, logging, audit, access control, onboarding, hardening 
+summary: NetApp Workload Factory leva a segurança da informação e as práticas de proteção de dados a sério, concentrando-se nas práticas de tratamento de dados e nos requisitos de acesso, com orientações para configurações de privilégio mínimo e possíveis reforços de segurança. 
+---
+= Saiba mais sobre segurança da informação para o NetApp Workload Factory
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+A segurança da informação é um elemento central no projeto e na operação do NetApp Workload Factory. As equipes de Segurança da Informação, Plataforma em Nuvem e Armazenamento podem usar esses detalhes para avaliar e integrar o Workload Factory de forma a atender aos requisitos de segurança da empresa.
+
+
+
+[[what-workload-factory-is]]
+== O que é o Workload Factory
+
+O Workload Factory é uma plataforma SaaS de gerenciamento de ciclo de vida, projetada para ajudar você a otimizar e gerenciar cargas de trabalho (por exemplo, armazenamento, migrações VMware, projetos EDA e ambientes de banco de dados) usando Amazon FSx for NetApp ONTAP. Suas cargas de trabalho são executadas na AWS.
+
+O Workload Factory utiliza as APIs da AWS para todas as operações do FSx for ONTAP que estão disponíveis nativamente na AWS, e as APIs REST do ONTAP para operações do Workload Factory que são suportadas pela plataforma, mas não estão disponíveis nativamente nas APIs da AWS.
+
+
+
+[[core-security-principles-used-in-this-guide]]
+== Princípios básicos de segurança utilizados neste guia
+
+Confidencialidade:: Proteja os dados contra acesso não autorizado por meio de controles de identidade, privilégio mínimo, criptografia e limites de rede.
+Integridade:: Proteja sistemas e configurações contra alterações não autorizadas ou não intencionais usando escopo de permissões, controle de alterações e auditabilidade.
+Disponibilidade:: Garanta que os usuários autorizados possam acessar o serviço e as cargas de trabalho por meio de designs resilientes da AWS e monitoramento operacional.
+
+
+
+
+[[types-of-information-covered-in-this-guide]]
+== Tipos de informação abordados neste guia
+
+As seções a seguir fornecem informações para ajudar você a avaliar e integrar o Workload Factory de uma forma que atenda aos requisitos de segurança da empresa.
+
+. Modelo de segurança e responsabilidades
++
+** link:security-model.html["Visão geral do modelo de segurança"]
+** link:shared-responsibility-boundaries.html["Limites de responsabilidade compartilhada"]
+
+
+. Arquitetura e conectividade
++
+** link:connectivity-trust-paths.html["Conectividade e caminhos de confiança"]
+** link:ontap-execution-options.html["Opções de execução do ONTAP"]
+
+
+. Identidade, credenciais e privilégio mínimo
++
+** link:aws-account-integration.html["Integração de conta AWS"]
+** link:least-privilege-permissions.html["Níveis de permissão de privilégio mínimo"]
+
+
+. Governança de dados, privacidade e ciclo de vida
++
+** link:data-handling-residency.html["Tratamento e residência de dados"]
+** link:account-deletion.html["Lista de verificação para exclusão de conta"]
+
+
+. Observabilidade e monitoramento
++
+** link:metrics-telemetry.html["Métricas e telemetria"]
+
+
+. Controles de IA e componentes VPC
++
+** link:ai-controls-overview.html["Visão geral dos controles de IA"]
+** link:lambda-link-overview.html["Visão geral do link Lambda"]
+
+
+
+
+
+
+[[get-started-quickly]]
+== Comece rapidamente
+
+* Comece com as permissões de _visualização, planejamento e análise_ (somente leitura) e expanda apenas conforme necessário.
+* Use o AWS CloudTrail para validar  `sts:AssumeRole` a atividade da função de integração.
+* Decida antecipadamente se você precisa de operações nativas do ONTAP que exigem a implantação de um link Lambda ou de um agente do NetApp Console.
+* Defina antecipadamente se a IA generativa é permitida e se as restrições de residência exigem perfis de inferência de região única.
+

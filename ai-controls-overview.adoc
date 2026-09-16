@@ -1,0 +1,48 @@
+---
+sidebar: sidebar 
+permalink: ai-controls-overview.html 
+keywords: AI controls, generative AI, AI security, Ask Me assistant, latency analysis, EMS event analysis, error log analysis, Amazon Bedrock, AI diagnostics 
+summary: O NetApp Workload Factory inclui recursos de IA generativa que aceleram o diagnóstico, ao mesmo tempo que reforçam os controles de segurança para acesso ao modelo, escopo de dados e comportamento em tempo de execução. 
+---
+= Saiba mais sobre controles de IA no NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+O NetApp Workload Factory inclui recursos de IA generativa que aceleram o diagnóstico, ao mesmo tempo que reforçam os controles de segurança para acesso ao modelo, escopo de dados e comportamento em tempo de execução.
+
+O Workload Factory ativa o diagnóstico por IA por padrão. Você pode desativar os recursos de IA generativa a qualquer momento nas configurações de *Administração* do Workload Factory. link:https://docs.netapp.com/us-en/workload-setup-admin/manage-genai-features.html["Saiba mais sobre como gerenciar os recursos do GenAI."^]
+
+
+
+[[security-scoped-ai-feature-overview]]
+== Visão geral dos recursos de IA com foco em segurança
+
+Atualmente, o Workload Factory aplica IA generativa aos seguintes recursos:
+
+* Assistente "Pergunte-me" (RAG com documentação selecionada da NetApp e respostas baseadas em fontes)
+* Análise de latência
+* Análise de eventos EMS
+* Análise do log de erros
+
+
+
+
+[[aws-bedrock-overview-for-ai-diagnostics]]
+== Visão geral do AWS Bedrock para diagnósticos de IA
+
+O Workload Factory usa o Amazon Bedrock para inferência de IA. A inferência é executada na sua conta AWS, com suas credenciais e perfil de inferência configurados.
+
+
+
+[[related-information]]
+== Informações relacionadas
+
+* link:amazon-bedrock-opt-in.html["Opt-in do Amazon Bedrock para diagnósticos de IA do NetApp Workload Factory"]
+* link:ai-tool-boundaries.html["Limitações das ferramentas de IA para o NetApp Workload Factory"]
+* link:ai-model-parameters-billing.html["Parâmetros do modelo de IA e faturamento para o NetApp Workload Factory"]
+

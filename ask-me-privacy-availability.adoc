@@ -1,0 +1,39 @@
+---
+sidebar: sidebar 
+permalink: ask-me-privacy-availability.html 
+keywords: Ask Me privacy, data handling, ephemeral storage, availability, multi-model fallback, audit logging, knowledge base content, feedback data, isolation controls 
+summary: No NetApp Workload Factory, os controles de privacidade Ask Me limitam a exposição dos dados, mantêm o processamento da sessão isolado e preservam os limites de privacidade para as interações do usuário. 
+---
+= Pergunte-me sobre privacidade e disponibilidade para o NetApp Workload Factory
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+No NetApp Workload Factory, os controles de privacidade do Ask Me limitam a exposição dos dados, mantêm o processamento da sessão isolado e preservam os limites de privacidade para as interações do usuário. Suas entradas são processadas por um serviço de IA gerenciado que não as utiliza para treinar ou aprimorar modelos básicos. Os dados operacionais recuperados permanecem em armazenamento efêmero na memória durante a sessão e não são persistidos nem compartilhados. Uma cadeia de fallback multimodelo em diversas regiões da nuvem garante a disponibilidade quando o modelo principal está com desempenho limitado ou indisponível, enquanto os mesmos controles de segurança se aplicam aos modelos de fallback.
+
+
+
+[[data-handling-and-privacy]]
+== Tratamento e privacidade de dados
+
+* Dados do usuário em prompts: processados por um serviço de IA gerenciado que não utiliza suas entradas para treinar ou aprimorar foundation models.
+* Conteúdo da base de conhecimento: somente documentação NetApp selecionada e publicada; seus dados não estão incluídos.
+* Dados operacionais: recuperados somente quando um usuário consulta seus próprios recursos; mantidos em armazenamento efêmero na memória durante a sessão e não persistidos ou compartilhados.
+* Registro de auditoria: metadados de consulta (ID de usuário anonimizado, registros de data e hora, durações) registrados, com os campos sensíveis removidos.
+* Dados de feedback: armazenados separadamente e vinculados a um ID de consulta, não a informações de identificação pessoal além do ID de usuário anonimizado.
+
+
+
+
+[[availability-and-isolation-controls]]
+== Controles de disponibilidade e isolamento
+
+O Ask Me emprega uma cadeia de fallback multimodelo em várias regiões de nuvem.
+
+Se o modelo principal estiver com desempenho limitado ou indisponível, o sistema pode recorrer a modelos alternativos.
+
+Todos os modelos estão sujeitos aos mesmos controles de segurança, reforço da segurança do sistema e garantias de isolamento.
