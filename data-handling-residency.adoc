@@ -64,7 +64,7 @@ O Workload Factory armazena os seguintes dados:
 
 * Configurações do FSx, planos de balanceamento, configurações de ARP e limites de uso de IA
 * Credenciais temporárias do AWS STS (armazenadas em cache no Redis), caches de resposta, bloqueios e estado de implantação
-* CloudFormation/modelos Terraform, descritores de configuração WAD e relatórios compactados
+* CloudFormation/modelos Terraform, descritores de configuração bem arquitetados e relatórios compactados
 * Medição de uso de IA e métricas de desempenho do coletor
 * Métricas agregadas de EDA
 * Trilhas de auditoria de ações

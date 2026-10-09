@@ -500,7 +500,6 @@
   <block id="ac252743de820aac9183d9f76d4bed67" category="section-title">Conta do NetApp</block>
   <block id="fa6063b1c2f2305250c0e4398ff9f643" category="list-text">Configurações do FSx, planos de balanceamento, configurações de ARP e limites de uso de IA</block>
   <block id="bf287b813cd334fda1fc42e415bf3dc7" category="list-text">Credenciais temporárias do AWS STS (armazenadas em cache no Redis), caches de resposta, bloqueios e estado de implantação</block>
-  <block id="f61c0a27e4ead4113f37e307fceeac09" category="list-text">CloudFormation/modelos Terraform, descritores de configuração WAD e relatórios compactados</block>
   <block id="9f80825b2d67b8ccab25b67e670760f5" category="list-text">Medição de uso de IA e métricas de desempenho do coletor</block>
   <block id="919e790bde6c7da375d06d2d8a044fef" category="list-text">Métricas agregadas de EDA</block>
   <block id="92d894d5716ae374c87da601cbacccdb" category="list-text">Trilhas de auditoria de ações</block>
@@ -1215,4 +1214,5 @@
   <block id="4d9cde297d1c003eba9c5b3021d6839e" category="sidebar">Operações ONTAP e link Lambda (componente VPC do cliente)</block>
   <block id="a3a6979c264d714e00c70c8cf88cc14b" category="sidebar">Ciclo de vida do Lambda link</block>
   <block id="30d965eef5ba25c6b9998ae38270b43e" category="sidebar">Avisos legais</block>
+  <block id="e48f7b50b793847bd7a92cb2216e1751" category="list-text">CloudFormation/modelos Terraform, descritores de configuração bem arquitetados e relatórios compactados</block>
 </blocks>
