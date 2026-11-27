@@ -7,7 +7,7 @@ summary: 'NetApp oferece suporte para o NetApp Workload Factory e seus serviços
 = Obtenha ajuda com o FSx for ONTAP para o NetApp Workload Factory
 :allow-uri-read: 
 :icons: font
-:imagesdir: ./media/
+:imagesdir: https://docs.netapp.com/us-en/workload-family/media/
 
 
 [role="lead"]
@@ -81,7 +81,7 @@ Os anexos estão limitados a 25 MB por arquivo. As seguintes extensões de arqui
 
 
 +
-image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/screenshot-create-case.png["Uma captura de tela do formulário \"Criar um Caso\" que permite abrir um chamado com o suporte da NetApp."]
+image:screenshot-create-case.png["Uma captura de tela do formulário \"Criar um Caso\" que permite abrir um chamado com o suporte da NetApp."]
 
 
 
@@ -141,19 +141,19 @@ A página *Gerenciamento de casos* exibe os casos abertos relacionados à conta 
 ** Em *Casos da organização*, selecione *Visualizar* para ver todos os casos associados à sua empresa.
 ** Modifique o intervalo de datas escolhendo um intervalo exato de datas ou escolhendo um período diferente.
 +
-image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/screenshot-case-management-date-range.png["Uma captura de tela da opção acima da tabela na página de gerenciamento de casos que permite escolher um intervalo de datas exato ou os últimos 7 dias, 30 dias ou 3 meses."]
+image:screenshot-case-management-date-range.png["Uma captura de tela da opção acima da tabela na página de gerenciamento de casos que permite escolher um intervalo de datas exato ou os últimos 7 dias, 30 dias ou 3 meses."]
 
 ** Filtre o conteúdo das colunas.
 +
-image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/screenshot-case-management-filter.png["Uma captura de tela da opção de filtro na coluna Status que permite a você filtrar casos que correspondam a um status específico, como Ativo ou Fechado."]
+image:screenshot-case-management-filter.png["Uma captura de tela da opção de filtro na coluna Status que permite a você filtrar casos que correspondam a um status específico, como Ativo ou Fechado."]
 
-** Altere as colunas que aparecem na tabela selecionando image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/icon-table-columns.png["O ícone de mais que aparece na tabela"] e escolhendo as colunas que deseja exibir.
+** Altere as colunas que aparecem na tabela selecionando image:icon-table-columns.png["O ícone de mais que aparece na tabela"] e escolhendo as colunas que deseja exibir.
 +
-image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/screenshot-case-management-columns.png["Uma captura de tela que mostra as colunas que você pode exibir na tabela."]
+image:screenshot-case-management-columns.png["Uma captura de tela que mostra as colunas que você pode exibir na tabela."]
 
 
 
-. Gerencie um caso existente selecionando image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/icon-table-action.png["Um ícone com três pontos que aparece na última coluna da tabela"] e selecionando uma das opções disponíveis:
+. Gerencie um caso existente selecionando image:icon-table-action.png["Um ícone com três pontos que aparece na última coluna da tabela"] e selecionando uma das opções disponíveis:
 +
 ** *Ver caso*: Veja todos os detalhes sobre um caso específico.
 ** *Atualizar notas do caso*: Forneça detalhes adicionais sobre seu problema ou selecione *Carregar arquivos* para anexar até no máximo cinco arquivos.
@@ -164,6 +164,6 @@ Os anexos estão limitados a 25 MB por arquivo. As seguintes extensões de arqui
 
 
 +
-image:https://raw.githubusercontent.com/NetAppDocs/workload-family/main/media/screenshot-case-management-actions.png["Uma captura de tela que mostra as ações que você pode realizar após selecionar o menu na última coluna da tabela."]
+image:screenshot-case-management-actions.png["Uma captura de tela que mostra as ações que você pode realizar após selecionar o menu na última coluna da tabela."]
 
 
